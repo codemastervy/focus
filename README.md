@@ -2,7 +2,7 @@
 
 A study planner and focus timer for exam season.
 
-**[Open the app](https://codemastervy.github.io/focus/)**. It\'s the full app, not a demo: nothing to sign up for, and everything you enter is saved in your browser on your device.
+**[Open the app](https://codemastervy.github.io/focus/)**. It's the full app, not a demo: nothing to sign up for, and everything you enter is saved in your browser on your device.
 
 <p>
   <img src="docs/screenshots/laptop.png" alt="focus on a laptop" width="49%">
