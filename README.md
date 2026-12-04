@@ -1,0 +1,19 @@
+# Focus
+
+A study planner and focus timer for exam season.
+
+- **Exams and topics:** add each exam with its topics and how you feel about each (shaky, getting there, solid). Paste topics comma-separated to add many at once.
+- **A plan that adapts:** Focus spreads your study sessions over the days before each exam. Nearer exams and shakier topics get more time, each day mixes subjects, topics rotate so nothing is skipped, and each exam morning starts with a light review. Set sessions per day and days off; change a topic's confidence and the plan changes with it.
+- **Today:** countdowns to each exam, today's sessions to tick off, and one tap to start a timer for a session.
+- **Focus timer:** focus and break lengths of your choosing, a progress ring, pause/resume, a chime and notification when a phase ends, and the time left in the tab title. Survives closing the tab; a stopped session still logs the minutes done.
+- **Stats:** minutes per day for the last two weeks, study streak, and time per subject.
+- Works on phones and laptops, light and dark mode. Everything is stored in your browser; back up and restore as a file.
+
+## Run it
+
+```sh
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run build    # static files in dist/
+```
