@@ -2,6 +2,14 @@
 
 A study planner and focus timer for exam season.
 
+**[Try the live demo](https://codemastervy.github.io/focus/)**. Nothing to sign up for; anything you enter stays in your browser.
+
+<p>
+  <img src="docs/screenshots/laptop.png" alt="focus on a laptop" width="49%">
+  <img src="docs/screenshots/laptop-2.png" alt="Another focus screen on a laptop" width="49%">
+</p>
+<p align="center"><img src="docs/screenshots/phone.png" alt="focus on a phone" width="280"></p>
+
 - **Exams and topics:** add each exam with its topics and how you feel about each (shaky, getting there, solid). Paste topics comma-separated to add many at once.
 - **A plan that adapts:** Focus spreads your study sessions over the days before each exam. Nearer exams and shakier topics get more time, each day mixes subjects, topics rotate so nothing is skipped, and each exam morning starts with a light review. Set sessions per day and days off; change a topic's confidence and the plan changes with it.
 - **Today:** countdowns to each exam, today's sessions to tick off, and one tap to start a timer for a session.

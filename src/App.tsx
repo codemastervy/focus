@@ -430,7 +430,7 @@ function ExamForm({ e, onSave, onCancel, onDelete, isNew }: { e: Exam; onSave: (
       <div className="grid gap-3 sm:grid-cols-[1fr_11rem]">
         <label className="text-sm font-medium">
           Subject
-          <input autoFocus={isNew} value={x.subject} onChange={(ev) => setX({ ...x, subject: ev.target.value })} placeholder="COMPX102" className={field} />
+          <input autoFocus={isNew} value={x.subject} onChange={(ev) => setX({ ...x, subject: ev.target.value })} placeholder="Biology 101" className={field} />
         </label>
         <label className="text-sm font-medium">
           Exam date
