@@ -12,10 +12,11 @@ A study planner and focus timer for exam season.
 
 - **Exams and topics:** add each exam with its topics and how you feel about each (shaky, getting there, solid). Paste topics comma-separated to add many at once.
 - **A plan that adapts:** Focus spreads your study sessions over the days before each exam. Nearer exams and shakier topics get more time, each day mixes subjects, topics rotate so nothing is skipped, and each exam morning starts with a light review. Set sessions per day and days off; change a topic's confidence and the plan changes with it.
-- **Today:** countdowns to each exam, today's sessions to tick off, and one tap to start a timer for a session.
-- **Focus timer:** focus and break lengths of your choosing, a progress ring, pause/resume, a chime and notification when a phase ends, and the time left in the tab title. Survives closing the tab; a stopped session still logs the minutes done.
-- **Stats:** minutes per day for the last two weeks, study streak, and time per subject.
-- Works on phones and laptops, light and dark mode. Everything is stored in your browser; back up and restore as a file.
+- **Today:** countdowns to each exam, today's sessions to tick off, how ready you are for each, and one tap to start a timer for a session. Finishing it ticks it off and asks how the topic feels now. Study done away from the timer can be added too.
+- **Focus timer:** focus and break lengths of your choosing, a longer break every fourth session, a progress ring, pause/resume, a chime and notification when a phase ends, and the time left in the tab title. Survives closing the tab; a stopped session still logs the minutes done.
+- **Stats:** minutes per day for the last two weeks, study streak, and time per subject and topic, including the ones you haven't started.
+- **Calendar:** export exams (with time, room and alerts) and the daily plan as an .ics file.
+- Works on phones and laptops, light and dark mode, and without a connection. Everything is stored in your browser; back up and restore as a file.
 
 ## Sync across devices (optional, not switched on)
 
