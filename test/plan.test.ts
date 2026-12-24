@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, hm, minutesBy, need, plan, studyStreak, type Exam, type Session } from '../src/lib/plan';
+import { breakAfter, minutesByTopic, readiness, slotIds, addDays, hm, minutesBy, need, plan, studyStreak, type Exam, type Session } from '../src/lib/plan';
+import { toIcs } from '../src/lib/ics';
+import { validate } from '../src/lib/store';
 
 const T = '2026-12-04'; // Friday
 const exam = (id: string, date: string, topics: [string, 1 | 2 | 3][]): Exam => ({ id, subject: id, date, colour: 0, topics: topics.map(([name, confidence]) => ({ id: `${id}-${name}`, name, confidence })) });
@@ -58,5 +60,62 @@ describe('tracking', () => {
   it('formats time', () => {
     expect(hm(45)).toBe('45m');
     expect(hm(125)).toBe('2h 05m');
+  });
+});
+
+describe('planning edge cases', () => {
+  const ex = (id: string, date: string, topics: Exam['topics'] = []): Exam => ({ id, subject: id, date, topics, colour: 0 });
+  it('stays quick with an exam absurdly far away', () => {
+    const t0 = performance.now();
+    expect(plan([ex('a', '2099-12-31')], '2026-12-04', { perDay: 12, daysOff: [] }).size).toBe(0);
+    plan([ex('a', '2027-12-01'), ex('b', '2027-11-01')], '2026-12-04', { perDay: 12, daysOff: [] });
+    expect(performance.now() - t0).toBeLessThan(1000);
+  });
+  it('reviews every exam on a day with two, and on a day off', () => {
+    const two = plan([ex('a', '2026-12-05'), ex('b', '2026-12-05')], '2026-12-05', { perDay: 1, daysOff: [6] }); // a Saturday
+    expect(two.get('2026-12-05')!.map((s) => s.examId).sort()).toEqual(['a', 'b']);
+  });
+  it('names slots by topic, so ticks follow the topic when the plan changes', () => {
+    const a = { examId: 'e', topicId: 't1' };
+    const b = { examId: 'e', topicId: 't2' };
+    const before = slotIds('2026-12-04', [a, b, a]);
+    expect(new Set(before).size).toBe(3);
+    expect(slotIds('2026-12-04', [b, a])).toEqual([before[1], before[0]]);
+  });
+  it('gives a longer break after every fourth session', () => {
+    expect([1, 2, 3, 4, 5, 8].map((n) => breakAfter(n, { breakMin: 5, longBreakMin: 20 }))).toEqual([5, 5, 5, 20, 5, 20]);
+  });
+  it('scores readiness and time per topic', () => {
+    const e = ex('a', '2026-12-10', [{ id: 'x', name: 'X', confidence: 1 }, { id: 'y', name: 'Y', confidence: 3 }]);
+    expect(readiness(e)).toBe(50);
+    expect(readiness(ex('b', '2026-12-10'))).toBeNull();
+    expect(minutesByTopic(e, [{ id: '1', date: '2026-12-04', minutes: 25, examId: 'a', topicId: 'y' }]).map((t) => [t.topic.id, t.minutes])).toEqual([['y', 25], ['x', 0]]);
+  });
+});
+
+describe('calendar export', () => {
+  it('has timed exams with alerts, and what to study each day', () => {
+    const e: Exam = { id: 'a', subject: 'Maths; stats', date: '2026-12-06', time: '09:30', place: 'Room 1, Block B', topics: [{ id: 't', name: 'Limits', confidence: 1 }], colour: 0 };
+    const text = toIcs([e], plan([e], '2026-12-05', { perDay: 1, daysOff: [] }), 25, new Date('2026-12-04T00:00:00Z'));
+    expect(text).toContain('DTSTART:20261206T093000');
+    expect(text).toContain('SUMMARY:Maths\\; stats exam');
+    expect(text).toContain('LOCATION:Room 1\\, Block B');
+    expect(text).toContain('DESCRIPTION:Maths\\; stats: Limits');
+    expect(text.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true);
+  });
+});
+
+describe('backups', () => {
+  const good = { exams: [{ id: 'a', subject: 'Maths', date: '2026-12-10', topics: [{ id: 't', name: 'x', confidence: 9 }], colour: 1 }], sessions: [], settings: {} };
+  it('fills gaps and pulls numbers back into range', () => {
+    const d = validate({ ...good, settings: { perDay: 9999, focusMin: 'x' }, timer: { phase: 'focus' } });
+    expect(d.settings).toMatchObject({ perDay: 12, focusMin: 25, longBreakMin: 15 });
+    expect(d.exams[0]!.topics[0]!.confidence).toBe(3);
+    expect(d.timer).toBeNull();
+  });
+  it('refuses the wrong file, and gives an exam with an impossible date a new one', () => {
+    expect(() => validate({})).toThrow("isn't a Focus backup");
+    expect(() => validate({ ...good, exams: [{ id: 1 }] })).toThrow('damaged');
+    for (const date of ['', '2026-02-30', '20270-01-01', '9999-12-31']) expect(validate({ ...good, exams: [{ ...good.exams[0], date }] }).exams[0]!.date).toMatch(/^20\d\d-\d\d-\d\d$/);
   });
 });
